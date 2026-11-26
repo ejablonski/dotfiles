@@ -19,11 +19,19 @@ case "$1" in
         exit 0
         ;;
     "Sleep")
-        systemctl suspend
+        if [ -x "$HOME/.config/waybar/caffeine.sh" ]; then
+            coproc ( "$HOME/.config/waybar/caffeine.sh" power suspend >/dev/null 2>&1 )
+        else
+            systemctl suspend
+        fi
         exit 0
         ;;
     "Hibernate")
-        systemctl hibernate
+        if [ -x "$HOME/.config/waybar/caffeine.sh" ]; then
+            coproc ( "$HOME/.config/waybar/caffeine.sh" power hibernate >/dev/null 2>&1 )
+        else
+            systemctl hibernate
+        fi
         exit 0
         ;;
     "Shutdown")

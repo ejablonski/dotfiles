@@ -43,12 +43,12 @@ window#waybar {
 }
 
 /* Module spacing to prevent bleeding together */
-#custom-timewarrior, #cpu, #memory, #pulseaudio, #bluetooth, #network, #battery, #bat0, #bat1, .battery {
+#custom-timewarrior, #cpu, #memory, #pulseaudio, #bluetooth, #network, #battery, #bat0, #bat1, .battery, #clock {
     padding: 0 8px;
     margin: 0 2px;
 }
 
-#clock {
+#custom-caffeine {
     padding: 0 8px;
     margin: 0;
 }
@@ -92,6 +92,8 @@ window#waybar {
 #battery.warning, #bat0.warning, #bat1.warning, .battery.warning { color: @orange; }
 #battery.critical, #bat0.critical, #bat1.critical, .battery.critical { color: @red; }
 #clock { color: @orange; }
+#custom-caffeine.active { color: @blue; }
+#custom-caffeine.inactive { color: @red; }
 
 /* =============================================================================
  * Tooltip Styling (Tokyo Night)
