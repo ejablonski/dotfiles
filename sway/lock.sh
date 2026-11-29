@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-WALLPAPER="$HOME/Pictures/wp.jpg"
+LOCKSCREEN="$HOME/Pictures/lockscreen.png"
+WALLPAPER="$HOME/Pictures/wallpaper.png"
 
 # Tokyo Night Palette (RRGGBBAA)
 BG="1a1b26cc"
@@ -9,7 +10,9 @@ ACCENT="7aa2f7cc"
 WRONG="f7768eff"
 VERIFY="7dcfffff"
 
-if [ -f "$WALLPAPER" ]; then
+if [ -f "$LOCKSCREEN" ]; then
+  IMAGE_OPT=(-i "$LOCKSCREEN" -s fill)
+elif [ -f "$WALLPAPER" ]; then
   IMAGE_OPT=(-i "$WALLPAPER" -s fill)
 else
   IMAGE_OPT=(-c 1a1b26)

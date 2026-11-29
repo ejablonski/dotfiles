@@ -172,4 +172,4 @@ bar {
 }
 
 # Wallpaper
-exec_always --no-startup-id feh --bg-fill ~/Pictures/wp.jpg
+exec_always --no-startup-id feh --bg-fill ~/Pictures/wallpaper.png

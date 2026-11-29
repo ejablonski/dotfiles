@@ -307,7 +307,7 @@ exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DE
 exec_always xfsettingsd --sm-client-disable
 
 # Use exec_always so your background re-renders instantly on any config reload
-exec_always swaybg -i ~/Pictures/wp_01.png -m fill
+exec_always swaybg -i ~/Pictures/wallpaper.png -m fill
 
 # Start cliphist history tracking listeners
 exec wl-paste --type text --watch cliphist store
