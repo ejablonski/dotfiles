@@ -22,15 +22,14 @@ set $menu rofi -show Favorites
 font pango:JetBrainsMono Nerd Font 10
 
 ### Output configuration
-# Primary Laptop Display (placed at origin 0,0)
-output eDP-1 pos 0 0
+# Dual Lenovo L24-4e desk setup (matched by serial so port names don't matter)
+output "Lenovo Group Limited L24-4e UK60X34G" mode 1920x1080@99.930Hz pos 0 0 transform 270
+output "Lenovo Group Limited L24-4e UK60X34N" mode 1920x1080@99.930Hz pos 1080 274 transform normal
 
-# Secondary 100Hz Monitor (Samsung LS24C33xG placed to the right at 1920,0)
-output "Samsung Electric Company LS24C33xG H9TXA00978" mode 1920x1080@100Hz pos 1920 0
-output DP-3 mode 1920x1080@100Hz pos 1920 0
-output HDMI-A-1 mode 1920x1080@100Hz pos 1920 0
-output DP-1 mode 1920x1080@100Hz pos 1920 0
-output DP-2 mode 1920x1080@100Hz pos 1920 0
+# Clamshell mode: disable internal display when lid is closed, enable when open
+bindswitch --reload --locked lid:on output eDP-1 disable
+bindswitch --reload --locked lid:off output eDP-1 enable
+exec_always sh -c 'grep -q open /proc/acpi/button/lid/*/state && swaymsg output eDP-1 enable || swaymsg output eDP-1 disable'
 
 ### Idle configuration (managed by caffeine.sh; starts awake by default)
 exec ~/.config/waybar/caffeine.sh on
