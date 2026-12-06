@@ -37,7 +37,7 @@ Configure Endorfy Thock wireless keyboard on laptop (sets `hid_apple fnmode=2` s
 
 ```bash
 sudo pacman -Syu \
-  sway waybar rofi swaybg swaylock swayidle swaynag wl-clipboard cliphist grim slurp brightnessctl playerctl pavucontrol xdg-desktop-portal-wlr xfce4-settings \
+  sway waybar rofi mako swaybg swaylock swayidle swaynag wl-clipboard cliphist grim slurp brightnessctl playerctl pavucontrol xdg-desktop-portal-wlr xfce4-settings \
   neovim ripgrep fd fzf clang cmake make gcc neocmakelsp \
   kitty lazygit yazi timewarrior zathura zathura-pdf-mupdf starship \
   ttf-jetbrains-mono-nerd
@@ -52,6 +52,7 @@ pamac install swaysome
 | `swaysome` (AUR) | Multi-monitor workspace groups manager (AwesomeWM-style per-monitor workspaces). |
 | `waybar` | Highly customizable GTK top status bar for Sway. |
 | `rofi` | Application launcher, favorites menu, and power menu (`$mod+d`). |
+| `mako` | Lightweight Tokyo Night Wayland notification daemon (`makoctl` for history & DND). |
 | `swaybg` | Wallpaper rendering daemon on Wayland. |
 | `swaylock` / `swayidle` / `swaynag` | Screen locking, idle management, and confirmation dialogs. |
 | `wl-clipboard` / `cliphist` | Wayland clipboard utilities and history manager. |

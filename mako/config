@@ -1,0 +1,79 @@
+# ==============================================================================
+# Mako Notification Daemon Configuration (Tokyo Night)
+# ==============================================================================
+# Reload config without restarting: makoctl reload
+# Test notification:                notify-send "Title" "Body text"
+
+# Global behavior
+max-history=20
+sort=-time
+max-visible=5
+layer=overlay
+anchor=top-center
+
+# Layout & Typography (matches Sway gaps, Rofi borders, and JetBrainsMono)
+font=JetBrainsMono Nerd Font 10
+width=360
+height=120
+outer-margin=10
+margin=6
+padding=12
+border-size=1
+border-radius=0
+
+# Tokyo Night Palette
+background-color=#1a1b26ee
+text-color=#c0caf5
+border-color=#7aa2f7
+progress-color=over #283457
+
+# Content & Icons
+markup=1
+actions=1
+history=1
+icons=1
+max-icon-size=48
+icon-location=left
+format=<b>%s</b>\n%b
+
+# Timeouts (ms; 0 = persistent)
+default-timeout=5000
+ignore-timeout=0
+
+# Mouse actions
+on-button-left=invoke-default-action
+on-button-middle=exec makoctl menu -n "$id" -- rofi -dmenu -p "Action"
+on-button-right=dismiss
+
+# Group duplicate notifications from the same app/summary
+group-by=app-name,summary
+
+[grouped]
+format=<b>%s</b> <i>(%g)</i>\n%b
+
+# ==============================================================================
+# Urgency Overrides
+# ==============================================================================
+[urgency=low]
+border-color=#565f89
+default-timeout=3000
+
+[urgency=normal]
+border-color=#7aa2f7
+default-timeout=5000
+
+[urgency=critical]
+border-color=#f7768e
+text-color=#c0caf5
+default-timeout=0
+ignore-timeout=1
+
+# ==============================================================================
+# Do Not Disturb Mode (toggle with: makoctl mode -t do-not-disturb)
+# ==============================================================================
+[mode=do-not-disturb]
+invisible=1
+
+# Critical alerts still break through DND (remove if you want total silence)
+[mode=do-not-disturb urgency=critical]
+invisible=0

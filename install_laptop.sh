@@ -10,6 +10,7 @@ APPS=(
     sway
     waybar
     rofi
+    mako
     zathura
     xfce4
     nvim
