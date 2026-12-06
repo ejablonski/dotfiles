@@ -109,4 +109,4 @@ pkg install \
 | `lazygit` | Terminal UI for Git (`<leader>gg` in Neovim). |
 | `yazi` | Asynchronous terminal file manager. |
 | `timewarrior` (`timew`) | Command-line time tracking tool. |
-| `i3-wm` / `rofi` / `feh` | Lightweight tiling WM (built-in Tokyo Night `i3bar` with workspaces + date), launcher, and wallpaper setter for server & Termux. |
+| `i3-wm` / `rofi` / `feh` | Lightweight tiling WM (barless minimal layout), launcher, and wallpaper setter for server & Termux. |
